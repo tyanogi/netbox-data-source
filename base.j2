@@ -1,0 +1,7 @@
+hostname {{ device.name }}
+
+{% for interface in device.interfaces.all() %}
+interface {{ interface.name }}
+ switchport mode access
+ switchport access vlan {{ interface.untagged_vlan.vid }}
+{% endfor %}
